@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 280px;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        input[type="text"] {
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        input[type="submit"] {
+            padding: 10px;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Tell us about yourself</h1>
+        <form action="{{ url_for('showData') }}" method="POST">
+            <label for="food-inp">Favorite Food</label>
+            <input type="text" name="food" id="food-inp" />
+
+            <label for="color-inp">Favorite Color</label>
+            <input type="text" name="color" id="color-inp" />
+
+            <label for="drink-inp">Favorite Drink</label>
+            <input type="text" name="drink" id="drink-inp" />
+
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+</body>
+</html>
